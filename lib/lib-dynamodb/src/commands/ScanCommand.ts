@@ -13,19 +13,24 @@ import { ScanCommand as __ScanCommand } from "@aws-sdk/client-dynamodb";
 export { DynamoDBDocumentClientCommand, $Command };
 
 /**
+ * @public Radu
+ */
+export type ScanCondition = Omit<Condition, 'AttributeValueList'> & {
+  AttributeValueList?:
+    (
+      NativeAttributeValue
+    )[]
+     | undefined
+  ;
+};
+
+/**
  * @public
  */
 export type ScanCommandInput = Omit<__ScanCommandInput, 'ScanFilter' | 'ExclusiveStartKey' | 'ExpressionAttributeValues'> & {
   ScanFilter?:
     Record<string,
-      Omit<Condition, 'AttributeValueList'> & {
-        AttributeValueList?:
-          (
-            NativeAttributeValue
-          )[]
-           | undefined
-        ;
-      }
+      ScanCondition
     >
      | undefined
   ;

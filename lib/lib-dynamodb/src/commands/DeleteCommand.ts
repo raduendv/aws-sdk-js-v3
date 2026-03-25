@@ -13,6 +13,34 @@ import { DeleteItemCommand as __DeleteItemCommand } from "@aws-sdk/client-dynamo
 export { DynamoDBDocumentClientCommand, $Command };
 
 /**
+ * @public Radu
+ */
+export type DeleteExpectedAttributeValue = Omit<ExpectedAttributeValue, 'Value' | 'AttributeValueList'> & {
+  Value?:
+    NativeAttributeValue
+     | undefined
+  ;
+  AttributeValueList?:
+    (
+      NativeAttributeValue
+    )[]
+     | undefined
+  ;
+};
+
+/**
+ * @public Radu
+ */
+export type DeleteItemCollectionMetrics = Omit<ItemCollectionMetrics, 'ItemCollectionKey'> & {
+  ItemCollectionKey?:
+    Record<string,
+      NativeAttributeValue
+    >
+     | undefined
+  ;
+};
+
+/**
  * @public
  */
 export type DeleteCommandInput = Omit<__DeleteItemCommandInput, 'Key' | 'Expected' | 'ExpressionAttributeValues'> & {
@@ -24,18 +52,7 @@ export type DeleteCommandInput = Omit<__DeleteItemCommandInput, 'Key' | 'Expecte
   ;
   Expected?:
     Record<string,
-      Omit<ExpectedAttributeValue, 'Value' | 'AttributeValueList'> & {
-        Value?:
-          NativeAttributeValue
-           | undefined
-        ;
-        AttributeValueList?:
-          (
-            NativeAttributeValue
-          )[]
-           | undefined
-        ;
-      }
+      DeleteExpectedAttributeValue
     >
      | undefined
   ;
@@ -58,14 +75,7 @@ export type DeleteCommandOutput = Omit<__DeleteItemCommandOutput, 'Attributes' |
      | undefined
   ;
   ItemCollectionMetrics?:
-    Omit<ItemCollectionMetrics, 'ItemCollectionKey'> & {
-      ItemCollectionKey?:
-        Record<string,
-          NativeAttributeValue
-        >
-         | undefined
-      ;
-    }
+    DeleteItemCollectionMetrics
      | undefined
   ;
 };

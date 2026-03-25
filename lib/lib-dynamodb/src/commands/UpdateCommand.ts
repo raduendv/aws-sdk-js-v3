@@ -13,6 +13,44 @@ import { UpdateItemCommand as __UpdateItemCommand } from "@aws-sdk/client-dynamo
 export { DynamoDBDocumentClientCommand, $Command };
 
 /**
+ * @public Radu
+ */
+export type UpdateAttributeValueUpdate = Omit<AttributeValueUpdate, 'Value'> & {
+  Value?:
+    NativeAttributeValue
+     | undefined
+  ;
+};
+
+/**
+ * @public Radu
+ */
+export type UpdateExpectedAttributeValue = Omit<ExpectedAttributeValue, 'Value' | 'AttributeValueList'> & {
+  Value?:
+    NativeAttributeValue
+     | undefined
+  ;
+  AttributeValueList?:
+    (
+      NativeAttributeValue
+    )[]
+     | undefined
+  ;
+};
+
+/**
+ * @public Radu
+ */
+export type UpdateItemCollectionMetrics = Omit<ItemCollectionMetrics, 'ItemCollectionKey'> & {
+  ItemCollectionKey?:
+    Record<string,
+      NativeAttributeValue
+    >
+     | undefined
+  ;
+};
+
+/**
  * @public
  */
 export type UpdateCommandInput = Omit<__UpdateItemCommandInput, 'Key' | 'AttributeUpdates' | 'Expected' | 'ExpressionAttributeValues'> & {
@@ -24,29 +62,13 @@ export type UpdateCommandInput = Omit<__UpdateItemCommandInput, 'Key' | 'Attribu
   ;
   AttributeUpdates?:
     Record<string,
-      Omit<AttributeValueUpdate, 'Value'> & {
-        Value?:
-          NativeAttributeValue
-           | undefined
-        ;
-      }
+      UpdateAttributeValueUpdate
     >
      | undefined
   ;
   Expected?:
     Record<string,
-      Omit<ExpectedAttributeValue, 'Value' | 'AttributeValueList'> & {
-        Value?:
-          NativeAttributeValue
-           | undefined
-        ;
-        AttributeValueList?:
-          (
-            NativeAttributeValue
-          )[]
-           | undefined
-        ;
-      }
+      UpdateExpectedAttributeValue
     >
      | undefined
   ;
@@ -69,14 +91,7 @@ export type UpdateCommandOutput = Omit<__UpdateItemCommandOutput, 'Attributes' |
      | undefined
   ;
   ItemCollectionMetrics?:
-    Omit<ItemCollectionMetrics, 'ItemCollectionKey'> & {
-      ItemCollectionKey?:
-        Record<string,
-          NativeAttributeValue
-        >
-         | undefined
-      ;
-    }
+    UpdateItemCollectionMetrics
      | undefined
   ;
 };

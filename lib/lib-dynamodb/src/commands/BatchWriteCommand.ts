@@ -13,36 +13,63 @@ import { BatchWriteItemCommand as __BatchWriteItemCommand } from "@aws-sdk/clien
 export { DynamoDBDocumentClientCommand, $Command };
 
 /**
+ * @public Radu
+ */
+export type BatchWritePutRequest = Omit<PutRequest, 'Item'> & {
+  Item:
+    Record<string,
+      NativeAttributeValue
+    >
+     | undefined
+  ;
+};
+
+/**
+ * @public Radu
+ */
+export type BatchWriteDeleteRequest = Omit<DeleteRequest, 'Key'> & {
+  Key:
+    Record<string,
+      NativeAttributeValue
+    >
+     | undefined
+  ;
+};
+
+/**
+ * @public Radu
+ */
+export type BatchWriteWriteRequest = Omit<WriteRequest, 'PutRequest' | 'DeleteRequest'> & {
+  PutRequest?:
+    BatchWritePutRequest
+     | undefined
+  ;
+  DeleteRequest?:
+    BatchWriteDeleteRequest
+     | undefined
+  ;
+};
+
+/**
+ * @public Radu
+ */
+export type BatchWriteItemCollectionMetrics = Omit<ItemCollectionMetrics, 'ItemCollectionKey'> & {
+  ItemCollectionKey?:
+    Record<string,
+      NativeAttributeValue
+    >
+     | undefined
+  ;
+};
+
+/**
  * @public
  */
 export type BatchWriteCommandInput = Omit<__BatchWriteItemCommandInput, 'RequestItems'> & {
   RequestItems:
     Record<string,
       (
-        Omit<WriteRequest, 'PutRequest' | 'DeleteRequest'> & {
-          PutRequest?:
-            Omit<PutRequest, 'Item'> & {
-              Item:
-                Record<string,
-                  NativeAttributeValue
-                >
-                 | undefined
-              ;
-            }
-             | undefined
-          ;
-          DeleteRequest?:
-            Omit<DeleteRequest, 'Key'> & {
-              Key:
-                Record<string,
-                  NativeAttributeValue
-                >
-                 | undefined
-              ;
-            }
-             | undefined
-          ;
-        }
+        BatchWriteWriteRequest
       )[]
     >
      | undefined
@@ -56,30 +83,7 @@ export type BatchWriteCommandOutput = Omit<__BatchWriteItemCommandOutput, 'Unpro
   UnprocessedItems?:
     Record<string,
       (
-        Omit<WriteRequest, 'PutRequest' | 'DeleteRequest'> & {
-          PutRequest?:
-            Omit<PutRequest, 'Item'> & {
-              Item:
-                Record<string,
-                  NativeAttributeValue
-                >
-                 | undefined
-              ;
-            }
-             | undefined
-          ;
-          DeleteRequest?:
-            Omit<DeleteRequest, 'Key'> & {
-              Key:
-                Record<string,
-                  NativeAttributeValue
-                >
-                 | undefined
-              ;
-            }
-             | undefined
-          ;
-        }
+        BatchWriteWriteRequest
       )[]
     >
      | undefined
@@ -87,14 +91,7 @@ export type BatchWriteCommandOutput = Omit<__BatchWriteItemCommandOutput, 'Unpro
   ItemCollectionMetrics?:
     Record<string,
       (
-        Omit<ItemCollectionMetrics, 'ItemCollectionKey'> & {
-          ItemCollectionKey?:
-            Record<string,
-              NativeAttributeValue
-            >
-             | undefined
-          ;
-        }
+        BatchWriteItemCollectionMetrics
       )[]
     >
      | undefined

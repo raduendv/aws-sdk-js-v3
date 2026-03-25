@@ -13,19 +13,52 @@ import { BatchExecuteStatementCommand as __BatchExecuteStatementCommand } from "
 export { DynamoDBDocumentClientCommand, $Command };
 
 /**
+ * @public Radu
+ */
+export type BatchExecuteStatementBatchStatementRequest = Omit<BatchStatementRequest, 'Parameters'> & {
+  Parameters?:
+    (
+      NativeAttributeValue
+    )[]
+     | undefined
+  ;
+};
+
+/**
+ * @public Radu
+ */
+export type BatchExecuteStatementBatchStatementError = Omit<BatchStatementError, 'Item'> & {
+  Item?:
+    Record<string,
+      NativeAttributeValue
+    >
+     | undefined
+  ;
+};
+
+/**
+ * @public Radu
+ */
+export type BatchExecuteStatementBatchStatementResponse = Omit<BatchStatementResponse, 'Error' | 'Item'> & {
+  Error?:
+    BatchExecuteStatementBatchStatementError
+     | undefined
+  ;
+  Item?:
+    Record<string,
+      NativeAttributeValue
+    >
+     | undefined
+  ;
+};
+
+/**
  * @public
  */
 export type BatchExecuteStatementCommandInput = Omit<__BatchExecuteStatementCommandInput, 'Statements'> & {
   Statements:
     (
-      Omit<BatchStatementRequest, 'Parameters'> & {
-        Parameters?:
-          (
-            NativeAttributeValue
-          )[]
-           | undefined
-        ;
-      }
+      BatchExecuteStatementBatchStatementRequest
     )[]
      | undefined
   ;
@@ -37,25 +70,7 @@ export type BatchExecuteStatementCommandInput = Omit<__BatchExecuteStatementComm
 export type BatchExecuteStatementCommandOutput = Omit<__BatchExecuteStatementCommandOutput, 'Responses'> & {
   Responses?:
     (
-      Omit<BatchStatementResponse, 'Error' | 'Item'> & {
-        Error?:
-          Omit<BatchStatementError, 'Item'> & {
-            Item?:
-              Record<string,
-                NativeAttributeValue
-              >
-               | undefined
-            ;
-          }
-           | undefined
-        ;
-        Item?:
-          Record<string,
-            NativeAttributeValue
-          >
-           | undefined
-        ;
-      }
+      BatchExecuteStatementBatchStatementResponse
     )[]
      | undefined
   ;

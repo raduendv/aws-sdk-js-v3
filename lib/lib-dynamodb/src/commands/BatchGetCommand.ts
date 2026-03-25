@@ -13,21 +13,26 @@ import { BatchGetItemCommand as __BatchGetItemCommand } from "@aws-sdk/client-dy
 export { DynamoDBDocumentClientCommand, $Command };
 
 /**
+ * @public Radu
+ */
+export type BatchGetKeysAndAttributes = Omit<KeysAndAttributes, 'Keys'> & {
+  Keys:
+    (
+      Record<string,
+        NativeAttributeValue
+      >
+    )[]
+     | undefined
+  ;
+};
+
+/**
  * @public
  */
 export type BatchGetCommandInput = Omit<__BatchGetItemCommandInput, 'RequestItems'> & {
   RequestItems:
     Record<string,
-      Omit<KeysAndAttributes, 'Keys'> & {
-        Keys:
-          (
-            Record<string,
-              NativeAttributeValue
-            >
-          )[]
-           | undefined
-        ;
-      }
+      BatchGetKeysAndAttributes
     >
      | undefined
   ;
@@ -49,16 +54,7 @@ export type BatchGetCommandOutput = Omit<__BatchGetItemCommandOutput, 'Responses
   ;
   UnprocessedKeys?:
     Record<string,
-      Omit<KeysAndAttributes, 'Keys'> & {
-        Keys:
-          (
-            Record<string,
-              NativeAttributeValue
-            >
-          )[]
-           | undefined
-        ;
-      }
+      BatchGetKeysAndAttributes
     >
      | undefined
   ;

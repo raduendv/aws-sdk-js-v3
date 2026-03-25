@@ -13,6 +13,34 @@ import { PutItemCommand as __PutItemCommand } from "@aws-sdk/client-dynamodb";
 export { DynamoDBDocumentClientCommand, $Command };
 
 /**
+ * @public Radu
+ */
+export type PutExpectedAttributeValue = Omit<ExpectedAttributeValue, 'Value' | 'AttributeValueList'> & {
+  Value?:
+    NativeAttributeValue
+     | undefined
+  ;
+  AttributeValueList?:
+    (
+      NativeAttributeValue
+    )[]
+     | undefined
+  ;
+};
+
+/**
+ * @public Radu
+ */
+export type PutItemCollectionMetrics = Omit<ItemCollectionMetrics, 'ItemCollectionKey'> & {
+  ItemCollectionKey?:
+    Record<string,
+      NativeAttributeValue
+    >
+     | undefined
+  ;
+};
+
+/**
  * @public
  */
 export type PutCommandInput = Omit<__PutItemCommandInput, 'Item' | 'Expected' | 'ExpressionAttributeValues'> & {
@@ -24,18 +52,7 @@ export type PutCommandInput = Omit<__PutItemCommandInput, 'Item' | 'Expected' | 
   ;
   Expected?:
     Record<string,
-      Omit<ExpectedAttributeValue, 'Value' | 'AttributeValueList'> & {
-        Value?:
-          NativeAttributeValue
-           | undefined
-        ;
-        AttributeValueList?:
-          (
-            NativeAttributeValue
-          )[]
-           | undefined
-        ;
-      }
+      PutExpectedAttributeValue
     >
      | undefined
   ;
@@ -58,14 +75,7 @@ export type PutCommandOutput = Omit<__PutItemCommandOutput, 'Attributes' | 'Item
      | undefined
   ;
   ItemCollectionMetrics?:
-    Omit<ItemCollectionMetrics, 'ItemCollectionKey'> & {
-      ItemCollectionKey?:
-        Record<string,
-          NativeAttributeValue
-        >
-         | undefined
-      ;
-    }
+    PutItemCollectionMetrics
      | undefined
   ;
 };
